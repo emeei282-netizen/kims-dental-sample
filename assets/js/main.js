@@ -97,4 +97,43 @@
       if (e.key === 'Escape' && !popup.hidden) close();
     });
   })();
+
+  /* ---------- 모바일 메뉴 ---------- */
+  (function () {
+    var btn = document.getElementById('mbtn');
+    var panel = document.getElementById('mnav');
+    var dim = document.getElementById('mnavDim');
+    var closeBtn = document.getElementById('mnavX');
+    if (!btn || !panel) return;
+
+    var mq = window.matchMedia('(max-width: 960px)');
+
+    function isOpen() { return document.body.classList.contains('mnav-open'); }
+
+    function setOpen(on) {
+      document.body.classList.toggle('mnav-open', on);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? '메뉴 닫기' : '메뉴 열기');
+      panel.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (on) {
+        var first = panel.querySelector('a, button');
+        if (first) first.focus();
+      } else if (panel.contains(document.activeElement)) {
+        btn.focus({ preventScroll: true });
+      }
+    }
+
+    btn.addEventListener('click', function () { setOpen(!isOpen()); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+    if (dim) dim.addEventListener('click', function () { setOpen(false); });
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) setOpen(false);
+    });
+    function onMq() { if (!mq.matches && isOpen()) setOpen(false); }
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+  })();
 })();

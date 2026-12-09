@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1440">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>병원소개 | 킴스치과</title>
 <meta name="description" content="광주 운암동 킴스치과 병원소개. 대표원장 김정주 진료철학, 킴스 임플란트 네 가지 원칙, 병원 공간 안내.">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -35,8 +35,29 @@
       <a class="tel" href="tel:062-351-2842">062-351-2842</a>
       <a class="btn-reserve" href="guide.html#hours">진료예약</a>
     </div>
+    <button type="button" class="mbtn" id="mbtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
 </header>
+
+<!-- 모바일 메뉴 -->
+<div class="mnav-dim" id="mnavDim" aria-hidden="true"></div>
+<aside class="mnav" id="mnav" aria-label="모바일 메뉴" aria-hidden="true">
+  <div class="mnav-head">
+    <span class="mnav-title">KIM'S DENTAL</span>
+    <button type="button" class="mnav-x" id="mnavX" aria-label="메뉴 닫기">✕</button>
+  </div>
+  <nav class="mnav-list">
+    <a class="on" href="about.html">병원소개</a>
+    <a href="guide.html#implant">임플란트</a>
+    <a href="guide.html#aesthetic">심미치료</a>
+    <a href="guide.html#general">일반치료</a>
+    <a href="guide.html">진료안내</a>
+  </nav>
+  <div class="mnav-foot">
+    <a class="mnav-tel" href="tel:062-351-2842"><span>상담 · 예약</span>062-351-2842</a>
+    <a class="mnav-reserve" href="guide.html#hours">진료예약</a>
+  </div>
+</aside>
 
 <!-- 서브 타이틀 배너 -->
 <section class="subhero">

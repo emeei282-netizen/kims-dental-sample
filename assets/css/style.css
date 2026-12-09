@@ -11,6 +11,7 @@
   --sub:#5F666C;
   --line:#E3E6E9;
   --soft:#F6F7F8;
+  --tb-h:56px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -28,12 +29,12 @@ button{font-family:inherit}
 .wrap{width:1280px;margin:0 auto}
 
 /* ---------- 상단 안내 바 ---------- */
-.topbar{display:flex;height:56px;position:relative;z-index:60}
+.topbar{display:flex;height:var(--tb-h);position:relative;z-index:60}
 .tb-left{flex:0 0 62%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .tb-right{flex:1;background:#fff;color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;letter-spacing:-.01em}
 
 /* ---------- GNB ---------- */
-.gnb{position:absolute;top:56px;left:0;right:0;z-index:50;height:88px;transition:background .25s ease,height .25s ease;
+.gnb{position:absolute;top:var(--tb-h);left:0;right:0;z-index:50;height:88px;transition:background .25s ease,height .25s ease;
   background:linear-gradient(180deg,rgba(8,12,14,.66) 0%,rgba(8,12,14,.34) 58%,rgba(8,12,14,0) 100%)}
 .gnb-inner{width:1280px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between}
 .logo{display:block;color:#fff;line-height:1;transition:color .2s}
@@ -52,7 +53,7 @@ button{font-family:inherit}
 .gnb.fixed .logo,.gnb.fixed .nav,.gnb.fixed .tel{color:var(--ink)}
 
 /* ---------- 히어로 ---------- */
-.hero{position:relative;height:calc(100vh - 56px);min-height:700px;max-height:820px;overflow:hidden;background:#101416}
+.hero{position:relative;height:calc(100vh - var(--tb-h));min-height:700px;max-height:820px;overflow:hidden;background:#101416}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
 .slide.on{opacity:1;visibility:visible}
 .slide>img{width:100%;height:100%;object-fit:cover;filter:brightness(1.1) saturate(1.02)}
@@ -326,3 +327,290 @@ section[id],article[id]{scroll-margin-top:96px}
 #greeting{padding:74px 0 70px}
 #principle{padding:78px 0 84px}
 .space{padding:78px 0 88px}
+
+/* =========================================================
+   반응형 : 모바일 메뉴 · 태블릿 · 모바일
+   ========================================================= */
+
+/* 햄버거 토글 (데스크톱에서는 숨김) */
+.mbtn{display:none;flex:0 0 44px;width:44px;height:44px;padding:0;background:none;border:0;cursor:pointer;
+  flex-direction:column;align-items:flex-end;justify-content:center;gap:5px}
+.mbtn span{display:block;width:22px;height:1.5px;background:#fff;transition:background .2s ease}
+.gnb.sub .mbtn span,.gnb.fixed .mbtn span{background:var(--ink)}
+
+/* 모바일 드로어 */
+.mnav-dim{position:fixed;inset:0;z-index:410;background:rgba(9,12,14,.46);
+  opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+.mnav{position:fixed;top:0;right:0;bottom:0;z-index:420;width:min(330px,86vw);
+  display:flex;flex-direction:column;background:#fff;border-left:1px solid var(--line);
+  transform:translateX(102%);visibility:hidden;
+  transition:transform .32s cubic-bezier(.4,0,.2,1),visibility .32s;padding-top:env(safe-area-inset-top)}
+body.mnav-open{overflow:hidden}
+body.mnav-open .mnav{transform:none;visibility:visible}
+body.mnav-open .mnav-dim{opacity:1;visibility:visible}
+.mnav-head{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 8px 0 22px;border-bottom:1px solid var(--line)}
+.mnav-title{font-family:'NotoSerifKR',serif;font-size:14px;font-weight:600;letter-spacing:.26em;color:var(--ink)}
+.mnav-x{width:48px;height:48px;background:none;border:0;color:#5F666C;font-size:15px;line-height:1;cursor:pointer}
+.mnav-x:hover{color:var(--ink)}
+.mnav-list{display:flex;flex-direction:column;padding:6px 22px 0}
+.mnav-list a{display:block;padding:17px 0;border-bottom:1px solid var(--line);font-size:16.5px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.mnav-list a.on{color:var(--teal);font-weight:600}
+.mnav-foot{margin-top:auto;padding:22px 22px calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#FAFBFB}
+.mnav-tel{display:block;font-size:23px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.mnav-tel span{display:block;margin-bottom:7px;font-size:12.5px;font-weight:400;color:#7C8388;letter-spacing:0}
+.mnav-reserve{display:flex;align-items:center;justify-content:center;height:52px;margin-top:18px;
+  background:var(--teal);color:#fff;font-size:15.5px;font-weight:600;transition:background .2s}
+.mnav-reserve:hover{background:var(--teal-d)}
+
+/* ---------- 1280px 이하 : 고정 폭 해제 ---------- */
+@media (max-width:1280px){
+  .wrap{width:auto;max-width:1280px;padding:0 32px}
+  .gnb-inner,.hero-inner{width:100%;max-width:1280px;padding:0 32px}
+  .slide .hero-inner{width:100%;max-width:1280px}
+  .shorts-grid{width:100%;max-width:1280px}
+  .copy{left:32px}
+  .slide-ctrl{left:32px}
+  .subhero .sub-inner{padding-left:32px;padding-right:32px}
+  .ft-legal .wrap{padding-left:32px;padding-right:32px}
+}
+
+/* ---------- 1024px 이하 : 태블릿 ---------- */
+@media (max-width:1024px){
+  .copy{width:660px}
+  .copy h1{font-size:46px}
+  .sec-head h2,.tour-head h2{font-size:32px}
+  .cards{gap:22px}
+  .shorts-grid{grid-template-columns:46% 1fr}
+  .shorts-media{padding:46px 0 38px}
+  .shorts-body{padding:56px 0 56px 44px}
+  .ab-grid{grid-template-columns:1fr;gap:34px}
+  .ab-photo img{height:420px}
+  .hours-grid{grid-template-columns:1fr;gap:34px}
+  .loc-grid{grid-template-columns:1fr;gap:30px}
+  .ft-left{width:auto;flex:1;padding:46px 28px}
+  .ft-tel{font-size:38px}
+}
+
+/* ---------- 960px 이하 : 모바일 메뉴 · 2단 ---------- */
+@media (max-width:960px){
+  :root{--tb-h:68px}
+
+  /* 최상단 바 : 2단 압축 */
+  .topbar{flex-direction:column;height:var(--tb-h)}
+  .tb-left,.tb-right{flex:0 0 34px;width:100%;height:34px;padding:0 14px;text-align:center;
+    font-size:clamp(11px,3.1vw,13px);font-weight:500;letter-spacing:0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* GNB */
+  .gnb,.gnb.sub{height:64px}
+  .gnb-inner{padding:0 16px}
+  .nav,.gnb-right{display:none}
+  .mbtn{display:flex}
+  .logo .en{font-size:15.5px;letter-spacing:.28em}
+  .logo .bar{margin:5px 0 5px}
+  .logo .kr{font-size:12.5px}
+  .gnb.fixed{height:60px}
+
+  /* 히어로 */
+  .hero{height:calc(100vh - var(--tb-h));height:calc(100svh - var(--tb-h));min-height:520px;max-height:700px}
+  .copy{left:16px;right:16px;width:auto;bottom:118px}
+  .eyebrow{font-size:14px}
+  .copy h1{margin:16px 0 18px;font-size:clamp(30px,5.4vw,42px);line-height:1.3}
+  .copy .desc{max-width:520px;font-size:15px;line-height:1.78}
+  .hero-btns{margin-top:30px}
+  .slide-ctrl{left:16px;bottom:34px}
+
+  /* 공통 */
+  .sec{padding:60px 0}
+  .sec-head{margin-bottom:42px}
+  .sec-head h2,.tour-head h2{font-size:27px}
+  .sec-head p{margin-top:14px;font-size:15px}
+  .cards{gap:18px}
+  .card h3{margin-top:20px;font-size:21px}
+  .card p{font-size:14px}
+
+  /* 숏폼 */
+  .shorts-grid{grid-template-columns:1fr;border-top:1px solid var(--line)}
+  .shorts-media{padding:44px 0 34px}
+  .shorts-body{padding:44px 24px 52px}
+  .shorts-body h2{font-size:26px}
+  .shorts-body .lead{max-width:none;font-size:14.5px}
+  .rules{max-width:none}
+
+  /* 둘러보기 */
+  .tour{padding:56px 0 64px}
+  .tour-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:28px}
+  .tour-head p{margin-top:10px}
+  .tour-row{grid-template-columns:repeat(2,1fr);gap:12px}
+  .tour-row img{height:180px}
+  .tour-row figure:last-child{grid-column:1 / -1}
+  .tour-row figure:last-child img{height:220px}
+
+  /* 서브 타이틀 */
+  .subhero .sub-inner{flex-direction:column;align-items:flex-start;gap:26px;padding:34px 18px 36px}
+  .sub-txt{max-width:none}
+  .sub-photo{flex:none;width:100%;height:190px}
+  .subhero h1{font-size:30px}
+  .subhero .lead{font-size:14.5px}
+
+  /* 병원소개 */
+  .ab-photo img{height:340px}
+  .ab-copy h2{font-size:26px}
+  .phil-cols{gap:30px}
+  .rules4{grid-template-columns:1fr 1fr;row-gap:34px;margin-top:38px}
+  .space-grid{grid-template-columns:1fr 1fr;gap:30px 16px;margin-top:32px}
+  .sp img{height:180px}
+
+  /* 진료안내 */
+  .tx-grid{grid-template-columns:1fr;row-gap:34px;margin-top:34px}
+  .hours-grid{gap:30px}
+  .reserve-box{padding:28px 22px}
+  .ft-hours{max-width:none}
+
+  /* 예약 바 */
+  .cta{padding:34px 0}
+  .cta .wrap{flex-direction:column;align-items:flex-start;gap:18px}
+  .cta .btn{width:100%}
+
+  /* 푸터 */
+  .ft-main{flex-direction:column}
+  .ft-left{width:auto;flex:none;padding:40px 20px 44px}
+  .ft-tel{margin:8px 0 28px;font-size:34px}
+  .ft-hours{grid-template-columns:1fr 1fr;gap:12px 24px;margin-bottom:26px}
+  .ft-map{flex:none;height:260px;min-height:0}
+  .ft-legal .wrap{flex-wrap:wrap;gap:14px 22px;padding:18px;font-size:13px}
+
+  /* 공지 팝업 */
+  .popup{top:148px;width:min(400px,calc(100vw - 32px))}
+  .popup-bar{height:52px}
+  .popup-x{width:52px;height:52px;font-size:15px}
+  .popup-body{padding:22px 20px 24px}
+  .popup-body .msg{font-size:15.5px}
+  .popup-foot{height:auto;min-height:62px;padding:0 10px 0 18px}
+  .popup-today{min-height:44px;padding:12px 0}
+  .popup-close{min-height:44px;padding:12px 14px}
+
+  section[id],article[id]{scroll-margin-top:76px}
+}
+
+/* ---------- 768px 이하 : 1열 ---------- */
+@media (max-width:768px){
+  .wrap,.gnb-inner,.hero-inner{padding:0 18px}
+  .copy{left:18px;right:18px}
+  .slide-ctrl{left:18px}
+
+  .sec{padding:48px 0}
+  .sec-head{margin-bottom:32px}
+  .sec-head h2,.tour-head h2{font-size:22px;line-height:1.42}
+  .sec-head p{margin-top:12px;font-size:14px;line-height:1.7}
+
+  /* 히어로 */
+  .hero{min-height:480px;max-height:660px}
+  .copy{bottom:104px}
+  .eyebrow{font-size:12.5px}
+  .copy h1{margin:12px 0 14px;font-size:clamp(26px,7.6vw,32px);line-height:1.34;letter-spacing:-.04em}
+  .copy .desc{max-width:340px;font-size:13.8px;line-height:1.72}
+  .hero-btns{margin-top:22px;gap:8px}
+  .btn{height:46px;padding:0 20px;font-size:14px}
+  .slide-ctrl{bottom:26px;gap:14px}
+  .slide-ctrl .num{font-size:12.5px}
+  .ctrl-line{width:34px}
+  .arrows{gap:16px}
+  .arrows button{font-size:17px}
+
+  /* 진료 카드 */
+  .cards{grid-template-columns:1fr;row-gap:32px}
+  .card h3{margin-top:16px;font-size:20px}
+  .card p{font-size:13.8px}
+
+  /* 숏폼 */
+  .shorts-media{padding:38px 0 30px}
+  .shorts-frame{width:min(268px,72vw);height:auto;aspect-ratio:9/16}
+  .shorts-frame .play{width:54px;height:54px}
+  .shorts-body{padding:38px 18px 44px}
+  .shorts-body h2{font-size:21px;line-height:1.46}
+  .shorts-body .lead{font-size:13.8px;line-height:1.75}
+  .rules{grid-template-columns:1fr;margin-top:24px}
+  .rules .r{padding:15px 0 14px}
+  .shorts-body .more{margin-top:24px}
+
+  /* 둘러보기 */
+  .tour{padding:44px 0 52px}
+  .tour-row img{height:140px}
+  .tour-row figure:last-child img{height:180px}
+  .tour-row figcaption{margin-top:8px;font-size:12px}
+
+  /* 서브 타이틀 */
+  .subhero .sub-inner{gap:22px;padding:28px 18px 30px}
+  .subhero h1{font-size:25px}
+  .subhero .rule{margin:16px 0 14px}
+  .subhero .lead{font-size:13.8px}
+  .sub-photo{height:160px}
+
+  /* 병원소개 */
+  #greeting{padding:48px 0 46px}
+  .ab-photo img{height:280px}
+  .ab-copy h2{font-size:22px;line-height:1.5}
+  .ab-body{margin-top:18px;font-size:14px;line-height:1.85}
+  .ab-sign{margin-top:20px;font-size:13px}
+  .ab-phil{padding:48px 0 52px}
+  .ab-phil .sec-head{margin-bottom:28px}
+  .ab-phil .sec-head h2{font-size:22px}
+  .phil-cols{grid-template-columns:1fr;gap:22px;margin-top:0}
+  .pc{padding-top:18px}
+  .pc h3{font-size:18px}
+  .pc p{margin-top:9px;font-size:13.8px}
+  #principle{padding:48px 0 52px}
+  .rules4{grid-template-columns:1fr;row-gap:0;margin-top:26px}
+  .r4{padding:20px 0 22px;border-top:1px solid var(--line)}
+  .r4:first-child{border-top:2px solid #16191C}
+  .r4 h3{margin-top:10px;font-size:18px}
+  .r4 p{font-size:13.8px;line-height:1.7}
+  .space{padding:48px 0 52px}
+  .space-grid{grid-template-columns:1fr 1fr;gap:24px 14px;margin-top:26px}
+  .sp img{height:132px}
+  .sp h3{margin-top:10px;font-size:14.5px}
+  .sp p{margin-top:5px;font-size:12.5px;line-height:1.6}
+
+  /* 진료안내 */
+  .hours-grid h2,.tx-head h2{font-size:22px}
+  .hours-grid .note{font-size:14px}
+  .hours-table{margin-top:22px}
+  .hours-table th,.hours-table td{padding:14px 0;font-size:14.5px}
+  .hours-table th{width:52%}
+  .rb-tel{font-size:30px}
+  .treat-sec{padding:48px 0 52px}
+  .tx h3{margin-top:10px;font-size:20px}
+  .tx p{font-size:13.8px;line-height:1.8}
+  .loc-sec{padding:48px 0 54px}
+  .loc-addr{margin-top:18px;font-size:17px}
+  .loc-map img{height:240px}
+  .loc-actions{flex-direction:column;margin-top:22px}
+  .loc-actions .btn{width:100%}
+
+  /* 예약 바 */
+  .cta h2{font-size:18px}
+  .cta p{font-size:13px}
+
+  /* 푸터 */
+  .ft-left{padding:34px 18px 38px}
+  .ft-tel{font-size:30px}
+  .ft-hours{grid-template-columns:1fr;gap:10px;max-width:none}
+  .ft-map{height:220px}
+  .ft-legal .wrap{padding:16px 18px;gap:12px 18px;font-size:12.5px}
+  .maplink{left:14px;bottom:14px;height:38px;padding:0 14px;font-size:12.5px}
+
+  /* 팝업 */
+  .popup{top:140px}
+  .popup-body .ps{font-size:12px}
+}
+
+/* ---------- 420px 이하 : 미세 조정 ---------- */
+@media (max-width:420px){
+  .logo .en{font-size:14px;letter-spacing:.24em}
+  .hero-btns{gap:6px}
+  .btn{padding:0 16px}
+  .space-grid{gap:20px 12px}
+  .sp img{height:112px}
+  .ft-hours{gap:9px}
+}
