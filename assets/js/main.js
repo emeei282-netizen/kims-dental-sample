@@ -231,104 +231,129 @@
   });
 })();
 
-/* ---------- 카카오맵 리뷰 슬라이드 : 자동 재생 · 무한 루프 ---------- */
+/* ---------- 카카오맵 리뷰 슬라이드 : 끊김 없는 연속 마키 ---------- */
 (function () {
   var viewport = document.querySelector('.rv-viewport');
   var track = document.getElementById('rvTrack');
   if (!viewport || !track) return;
 
-  var cards = Array.prototype.slice.call(track.children);
-  if (!cards.length) return;
+  var originals = Array.prototype.slice.call(track.children);
+  var N = originals.length;
+  if (!N) return;
 
-  var prev = document.getElementById('rvPrev');
-  var next = document.getElementById('rvNext');
   var cur = document.getElementById('rvCur');
   var bars = document.getElementById('rvBars');
+  var prev = document.getElementById('rvPrev');
+  var next = document.getElementById('rvNext');
   var barEls = [];
-  var idx = 0;
-  var timer = null;
+
+  /* 같은 카드를 한 벌 더 붙여 끝과 시작이 이어지도록 합니다. */
+  originals.forEach(function (c) {
+    var cl = c.cloneNode(true);
+    cl.setAttribute('aria-hidden', 'true');
+    cl.className += ' is-clone';
+    track.appendChild(cl);
+  });
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SPEED = reduce ? 0 : (window.innerWidth <= 768 ? 0.8 : 1.3); /* px / frame(60fps 기준) */
+  var pos = 0;
+  var target = null;
   var paused = false;
-  var AUTO_MS = 4000;
+  var last = 0;
+  var lastIdx = -1;
 
   function pad(n) { return ('0' + n).slice(-2); }
 
-  function gap() {
-    var cs = window.getComputedStyle(track);
-    return parseFloat(cs.columnGap || cs.gap) || 0;
-  }
-  function step() {
-    return cards[0].getBoundingClientRect().width + gap();
-  }
-  function maxShift() {
-    return Math.max(0, track.scrollWidth - viewport.clientWidth);
+  function metrics() {
+    var c = track.children[0];
+    var w = c.getBoundingClientRect().width;
+    var mr = parseFloat(window.getComputedStyle(c).marginRight) || 0;
+    return { step: w + mr, half: (w + mr) * N };
   }
 
-  function render() {
-    var shift = Math.min(idx * step(), maxShift());
-    track.style.transform = 'translate3d(' + (-shift) + 'px,0,0)';
-    if (cur) cur.textContent = pad(idx + 1);
-    barEls.forEach(function (b, j) {
-      var on = j === idx;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-current', on ? 'true' : 'false');
-    });
+  function loop(v, h) {
+    if (!h) return v;
+    while (v <= -h) v += h;
+    while (v > 0) v -= h;
+    return v;
   }
 
-  function go(n) {
-    if (!cards.length) return;
-    idx = (n + cards.length) % cards.length;
-    render();
+  function paint() {
+    var m = metrics();
+    track.style.transform = 'translate3d(' + pos.toFixed(2) + 'px,0,0)';
+    var k = Math.round(-pos / m.step) % N;
+    if (k < 0) k += N;
+    if (k !== lastIdx) {
+      lastIdx = k;
+      if (cur) cur.textContent = pad(k + 1);
+      barEls.forEach(function (b, j) {
+        var on = j === k;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-current', on ? 'true' : 'false');
+      });
+    }
   }
-
-  function stopAuto() {
-    if (timer) { clearInterval(timer); timer = null; }
-  }
-  function startAuto() {
-    stopAuto();
-    if (paused || document.hidden) return;
-    timer = setInterval(function () { go(idx + 1); }, AUTO_MS);
-  }
-  function pauseAuto() { paused = true; stopAuto(); }
-  function resumeAuto() { paused = false; startAuto(); }
-  function nudge() { stopAuto(); window.setTimeout(startAuto, AUTO_MS); }
 
   if (bars) {
-    cards.forEach(function (c, i) {
+    originals.forEach(function (c, i) {
       var b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-label', (i + 1) + '번째 리뷰');
       b.setAttribute('aria-current', 'false');
-      b.addEventListener('click', function () { go(i); nudge(); });
+      b.addEventListener('click', function () { nudgeTo(-i * metrics().step); });
       bars.appendChild(b);
       barEls.push(b);
     });
   }
 
-  if (prev) prev.addEventListener('click', function () { go(idx - 1); nudge(); });
-  if (next) next.addEventListener('click', function () { go(idx + 1); nudge(); });
+  function nudgeTo(v) {
+    var m = metrics();
+    target = loop(v, m.half);
+  }
+  function nudgeBy(dir) {
+    var m = metrics();
+    target = loop((target === null ? pos : target) + dir * m.step, m.half);
+  }
 
-  /* 마우스 호버 · 키보드 포커스 · 터치 중에는 멈추고, 벗어나면 다시 이어집니다. */
-  ['mouseenter', 'focusin'].forEach(function (ev) { viewport.addEventListener(ev, pauseAuto); });
-  ['mouseleave', 'focusout'].forEach(function (ev) { viewport.addEventListener(ev, resumeAuto); });
-  viewport.addEventListener('touchstart', pauseAuto, { passive: true });
-  viewport.addEventListener('touchend', function () { window.setTimeout(resumeAuto, 2500); }, { passive: true });
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) stopAuto(); else if (!paused) startAuto();
-  });
+  if (prev) prev.addEventListener('click', function () { nudgeBy(1); });
+  if (next) next.addEventListener('click', function () { nudgeBy(-1); });
 
-  track.addEventListener('transitionend', function () {
-    if (!paused) startAuto();
-  });
+  ['mouseenter', 'focusin'].forEach(function (ev) { viewport.addEventListener(ev, function () { paused = true; }); });
+  ['mouseleave', 'focusout'].forEach(function (ev) { viewport.addEventListener(ev, function () { paused = false; last = 0; }); });
+  viewport.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+  viewport.addEventListener('touchend', function () {
+    window.setTimeout(function () { paused = false; last = 0; }, 1600);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () { paused = document.hidden; last = 0; });
+
+  function tick(t) {
+    if (!last) last = t;
+    var dt = Math.min(80, t - last);
+    last = t;
+    if (!paused) {
+      var m = metrics();
+      if (target !== null) {
+        var d = target - pos;
+        if (Math.abs(d) < 0.5) { pos = target; target = null; }
+        else { pos += d * Math.min(1, dt / 90); }
+      } else if (SPEED) {
+        pos -= SPEED * dt / 16.6667;
+      }
+      pos = loop(pos, m.half);
+      paint();
+    }
+    window.requestAnimationFrame(tick);
+  }
 
   var rt = null;
   window.addEventListener('resize', function () {
     window.clearTimeout(rt);
-    rt = window.setTimeout(render, 120);
+    rt = window.setTimeout(function () { pos = loop(pos, metrics().half); paint(); }, 120);
   });
-  window.addEventListener('load', render);
 
-  go(0);
-  startAuto();
+  paint();
+  window.requestAnimationFrame(tick);
 })();
 
 /* ---------- 카카오맵 약도 : 패널 크기에 맞춰 확대/축소 ---------- */
