@@ -369,8 +369,8 @@
     if (!w || !h) return;
     var baseW = 640;
     var baseH = 360;
-    /* cover 방식 : 가로를 기준으로 꽉 채워 좌우 여백이 생기지 않게 하고, 남는 세로는 가운데 크롭 */
-    var s = Math.max(w / baseW, h / baseH);
+    /* 지도 박스의 비율(16:9)에 맞춰 꽉 채웁니다. 남는 여백도, 잘리는 컨트롤도 없습니다. */
+    var s = Math.min(w / baseW, h / baseH);
     var x = (w - baseW * s) / 2;
     var y = (h - baseH * s) / 2;
     node.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';

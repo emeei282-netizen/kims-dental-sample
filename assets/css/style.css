@@ -138,7 +138,7 @@ button{font-family:inherit}
 .ft-legal .wrap{display:flex;gap:36px;padding:26px 0;font-size:14.5px;color:#8B9197}
 .ft-legal a{transition:color .2s}
 .ft-legal a:hover{color:#fff}
-.ft-main{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:stretch}
+.ft-main{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:stretch;padding:0 48px 48px 0}
 .ft-left{width:auto;flex:none;min-width:0;padding:54px 56px 62px max(40px,calc((100vw - 1280px)/2))}
 .ft-label{font-size:12.5px;color:#8B9197;letter-spacing:.02em}
 .ft-tel{margin:9px 0 32px;font-size:34px;line-height:1;font-weight:700;color:#fff;letter-spacing:-.02em;white-space:nowrap}
@@ -150,7 +150,7 @@ button{font-family:inherit}
 .ft-biz{margin-top:14px;font-size:13.5px;color:#8B9197}
 .ft-biz2{margin-top:6px;font-size:13.5px;color:#8B9197;letter-spacing:.01em}
 .ft-copy{margin-top:28px;font-size:13px;color:#6D7377;letter-spacing:.02em}
-.ft-map{position:relative;flex:1;min-height:566px;background:#E9EAEA;overflow:hidden}
+.ft-map{position:relative;min-height:0;width:100%;align-self:start;background:#EDEDEA;overflow:hidden;aspect-ratio:16/9}
 .ft-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .maplink{position:absolute;left:26px;bottom:26px;display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 18px;background:#fff;color:#16191C;font-size:13.5px;font-weight:600;border:1px solid #D6DADE;border-radius:0}
 .maplink:hover{color:var(--teal);border-color:var(--teal)}
@@ -388,7 +388,7 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   .ab-photo img{height:420px}
   .hours-grid{grid-template-columns:1fr;gap:34px}
   .loc-grid{grid-template-columns:1fr;gap:30px}
-  .ft-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ft-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0 32px 32px 0}
   .ft-left{padding:46px 28px}
   .ft-tel{font-size:30px}
 }
@@ -477,11 +477,11 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   .cta .btn{width:100%}
 
   /* 푸터 */
-  .ft-main{grid-template-columns:1fr}
+  .ft-main{grid-template-columns:1fr;padding:0}
   .ft-left{width:auto;flex:none;padding:40px 20px 44px}
   .ft-tel{margin:8px 0 26px;font-size:32px}
   .ft-hours{grid-template-columns:1fr 1fr;gap:12px 28px;margin-bottom:26px}
-  .ft-map{flex:none;height:260px;min-height:0}
+  .ft-map{height:auto}
   .ft-legal .wrap{flex-wrap:wrap;gap:14px 22px;padding:18px;font-size:13px}
 
   /* 공지 팝업 */
@@ -601,7 +601,7 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   .ft-tel{font-size:29px}
   .ft-hours{grid-template-columns:1fr;gap:11px;max-width:none}
   .ft-hours>div{column-gap:14px}
-  .ft-map{height:220px}
+  .ft-map{height:auto}
   .ft-legal .wrap{padding:16px 18px;gap:12px 18px;font-size:12.5px}
   .maplink{left:14px;bottom:14px;height:38px;padding:0 14px;font-size:12.5px}
 
@@ -675,10 +675,10 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
 /* =========================================================
    지도 : 카카오맵 약도
    ========================================================= */
-.map-embed{position:absolute;inset:0;overflow:hidden;background:#EDEDEA}
+.map-embed{position:absolute;inset:0;overflow:hidden;background:#F1EEE7}
 .map-embed .rm-fit{position:absolute;left:0;top:0;width:640px;height:360px;transform-origin:0 0;will-change:transform}
 .map-embed .root_daum_roughmap{width:640px;height:360px}
-.loc-map .map-embed{position:relative;inset:auto;width:100%;height:436px}
+.loc-map .map-embed{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9}
 .loc-map{position:relative;overflow:hidden}
 
 /* =========================================================
@@ -726,7 +726,7 @@ body.lb-open{overflow:hidden}
   .lb-prev,.lb-next{width:46px;height:46px;font-size:20px}
   .lb-x{right:8px;top:10px;font-size:20px}
   .lb-img{max-width:94vw;max-height:72vh}
-  .loc-map .map-embed{height:300px}
+  .loc-map .map-embed{height:auto}
 }
 @media (max-width:768px){
   .rv-card{flex:0 0 100%;margin-right:16px;padding:26px 22px 22px;min-height:0}
@@ -734,7 +734,7 @@ body.lb-open{overflow:hidden}
   .rv-title{font-size:15.5px}
   .rv-bars{gap:4px}
   .tx-list{font-size:13px;margin-top:14px}
-  .loc-map .map-embed{height:240px}
+  .loc-map .map-embed{height:auto}
 }
 
 /* =========================================================
