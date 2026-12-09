@@ -134,12 +134,8 @@ button{font-family:inherit}
 
 /* ---------- 푸터 ---------- */
 .ft{background:#0F1214;color:#AEB4B9}
-.ft-legal{border-bottom:1px solid rgba(255,255,255,.12)}
-.ft-legal .wrap{display:flex;gap:36px;padding:26px 0;font-size:14.5px;color:#8B9197}
-.ft-legal a{transition:color .2s}
-.ft-legal a:hover{color:#fff}
-.ft-main{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:stretch;padding:0 48px 48px 0}
-.ft-left{width:auto;flex:none;min-width:0;padding:54px 56px 62px max(40px,calc((100vw - 1280px)/2))}
+.ft-main{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:stretch;padding:54px 48px 44px 0}
+.ft-left{width:auto;flex:none;min-width:0;padding:0 56px 0 max(40px,calc((100vw - 1280px)/2))}
 .ft-label{font-size:12.5px;color:#8B9197;letter-spacing:.02em}
 .ft-tel{margin:9px 0 32px;font-size:34px;line-height:1;font-weight:700;color:#fff;letter-spacing:-.02em;white-space:nowrap}
 .ft-hours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 30px;font-size:14px;margin-bottom:32px;max-width:620px}
@@ -372,7 +368,6 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   .copy{left:32px}
   .slide-ctrl{left:32px}
   .subhero .sub-inner{padding-left:32px;padding-right:32px}
-  .ft-legal .wrap{padding-left:32px;padding-right:32px}
 }
 
 /* ---------- 1024px 이하 : 태블릿 ---------- */
@@ -482,7 +477,6 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   .ft-tel{margin:8px 0 26px;font-size:32px}
   .ft-hours{grid-template-columns:1fr 1fr;gap:12px 28px;margin-bottom:26px}
   .ft-map{height:auto}
-  .ft-legal .wrap{flex-wrap:wrap;gap:14px 22px;padding:18px;font-size:13px}
 
   /* 공지 팝업 */
   .popup{top:148px;width:min(400px,calc(100vw - 32px))}
@@ -602,7 +596,6 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   .ft-hours{grid-template-columns:1fr;gap:11px;max-width:none}
   .ft-hours>div{column-gap:14px}
   .ft-map{height:auto}
-  .ft-legal .wrap{padding:16px 18px;gap:12px 18px;font-size:12.5px}
   .maplink{left:14px;bottom:14px;height:38px;padding:0 14px;font-size:12.5px}
 
   /* 팝업 */
