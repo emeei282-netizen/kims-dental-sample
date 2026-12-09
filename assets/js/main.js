@@ -14,7 +14,7 @@
     if (cur) cur.textContent = ('0' + (idx + 1)).slice(-2);
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  function play() { stop(); timer = setInterval(function () { go(idx + 1); }, 7000); }
+  function play() { stop(); timer = setInterval(function () { go(idx + 1); }, 4000); }
 
   var prev = document.getElementById('prev');
   var next = document.getElementById('next');
@@ -256,7 +256,7 @@
   });
 
   /* 기기 설정(동작 줄이기)과 관계없이 항상 흐르도록 고정 속도를 씁니다. */
-  var SPEED = window.innerWidth <= 768 ? 0.8 : 1.3; /* px / frame(60fps 기준) */
+  var SPEED = window.innerWidth <= 768 ? 1.25 : 1.92; /* px / frame(60fps 기준, 모바일 약 75px/s · 데스크톱 약 115px/s) */
   var pos = 0;
   var target = null;
   var paused = false;
