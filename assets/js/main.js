@@ -137,3 +137,190 @@
     else if (mq.addListener) mq.addListener(onMq);
   })();
 })();
+
+/* ---------- 유튜브 숏폼 : data-video-src 가 있으면 영상으로 교체 ---------- */
+(function () {
+  var frame = document.querySelector('.shorts-frame');
+  if (!frame) return;
+  var src = (frame.getAttribute('data-video-src') || '').trim();
+  if (!src) return;
+
+  var m = src.match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|watch\?v=|embed\/))([\w-]{11})/);
+  var url = m ? 'https://www.youtube.com/embed/' + m[1] + '?rel=0&playsinline=1' : src;
+
+  var f = document.createElement('iframe');
+  f.src = url;
+  f.title = '킴스치과 유튜브 숏폼';
+  f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+  f.setAttribute('allowfullscreen', '');
+  frame.innerHTML = '';
+  frame.appendChild(f);
+  frame.classList.add('has-video');
+})();
+
+/* ---------- 사진 크게 보기 (라이트박스) ---------- */
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-lb]'));
+  var lb = document.getElementById('lb');
+  if (!items.length || !lb) return;
+
+  var img = document.getElementById('lbImg');
+  var cap = document.getElementById('lbCap');
+  var count = document.getElementById('lbCount');
+  var btnX = document.getElementById('lbX');
+  var btnPrev = document.getElementById('lbPrev');
+  var btnNext = document.getElementById('lbNext');
+  var idx = 0;
+  var lastFocus = null;
+
+  function pad(n) { return ('0' + n).slice(-2); }
+
+  function show(n) {
+    idx = (n + items.length) % items.length;
+    var el = items[idx];
+    var pic = el.querySelector('img');
+    var src = el.getAttribute('data-lb') || (pic ? pic.getAttribute('src') : '');
+    var title = el.getAttribute('data-cap') || '';
+    if (!title) {
+      var fc = el.querySelector('figcaption, h3');
+      title = fc ? fc.textContent.trim() : '';
+    }
+    img.src = src;
+    img.alt = title;
+    cap.textContent = title;
+    count.textContent = pad(idx + 1) + ' / ' + pad(items.length);
+  }
+
+  function open(n) {
+    lastFocus = document.activeElement;
+    show(n);
+    lb.hidden = false;
+    requestAnimationFrame(function () { lb.classList.add('on'); });
+    document.body.classList.add('lb-open');
+    btnX.focus({ preventScroll: true });
+  }
+
+  function close() {
+    lb.classList.remove('on');
+    document.body.classList.remove('lb-open');
+    window.setTimeout(function () { lb.hidden = true; }, 220);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  items.forEach(function (el, i) {
+    el.addEventListener('click', function () { open(i); });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+    });
+  });
+
+  btnX.addEventListener('click', close);
+  btnPrev.addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+  btnNext.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target.classList.contains('lb-fig')) close();
+  });
+  img.addEventListener('click', function (e) { e.stopPropagation(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+  });
+})();
+
+/* ---------- 카카오맵 리뷰 슬라이드 ---------- */
+(function () {
+  var track = document.getElementById('rvTrack');
+  if (!track) return;
+
+  var cards = Array.prototype.slice.call(track.children);
+  var prev = document.getElementById('rvPrev');
+  var next = document.getElementById('rvNext');
+  var cur = document.getElementById('rvCur');
+  var bars = document.getElementById('rvBars');
+  var barEls = [];
+
+  function pad(n) { return ('0' + n).slice(-2); }
+
+  function gap() {
+    var cs = window.getComputedStyle(track);
+    return parseFloat(cs.columnGap || cs.gap) || 0;
+  }
+  function step() {
+    return cards[0].getBoundingClientRect().width + gap();
+  }
+  function current() {
+    var s = step();
+    if (!s) return 0;
+    return Math.round(track.scrollLeft / s);
+  }
+
+  function sync() {
+    var k = Math.max(0, Math.min(current(), cards.length - 1));
+    if (cur) cur.textContent = pad(k + 1);
+    barEls.forEach(function (b, j) { b.classList.toggle('on', j === k); });
+    var max = track.scrollWidth - track.clientWidth;
+    if (prev) prev.classList.toggle('is-off', track.scrollLeft <= 2);
+    if (next) next.classList.toggle('is-off', track.scrollLeft >= max - 2);
+  }
+
+  if (bars) {
+    cards.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', (i + 1) + '번째 리뷰');
+      b.addEventListener('click', function () {
+        track.scrollTo({ left: step() * i, behavior: 'smooth' });
+      });
+      bars.appendChild(b);
+      barEls.push(b);
+    });
+  }
+
+  if (prev) prev.addEventListener('click', function () {
+    track.scrollBy({ left: -step(), behavior: 'smooth' });
+  });
+  if (next) next.addEventListener('click', function () {
+    track.scrollBy({ left: step(), behavior: 'smooth' });
+  });
+
+  track.addEventListener('scroll', function () {
+    window.requestAnimationFrame(sync);
+  }, { passive: true });
+  window.addEventListener('resize', sync);
+  window.addEventListener('load', sync);
+  sync();
+})();
+
+/* ---------- 카카오맵 약도 : 패널 크기에 맞춰 확대/축소 ---------- */
+(function () {
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.map-embed'));
+  if (!boxes.length) return;
+
+  function fit(box) {
+    var node = box.querySelector('.rm-fit');
+    if (!node) return;
+    var w = box.clientWidth;
+    var h = box.clientHeight;
+    if (!w || !h) return;
+    var baseW = 640;
+    var baseH = 360;
+    var s = Math.min(w / baseW, h / baseH);
+    node.style.transform = 'translate(' + ((w - baseW * s) / 2) + 'px,' + ((h - baseH * s) / 2) + 'px) scale(' + s + ')';
+  }
+
+  function fitAll() { boxes.forEach(fit); }
+
+  boxes.forEach(function (box) {
+    if (window.ResizeObserver) new ResizeObserver(function () { fit(box); }).observe(box);
+  });
+
+  fitAll();
+  window.addEventListener('resize', fitAll);
+  window.addEventListener('load', fitAll);
+  window.setTimeout(fitAll, 800);
+  window.setTimeout(fitAll, 2200);
+})();

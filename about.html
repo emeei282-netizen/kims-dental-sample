@@ -160,32 +160,32 @@
       <a class="more" href="guide.html#location">오시는 길</a>
     </div>
     <div class="space-grid">
-      <figure class="sp">
+      <figure class="sp" data-lb="img/entrance.jpg" data-cap="입구" tabindex="0" role="button" aria-label="입구 사진 크게 보기">
         <img src="img/entrance.jpg" alt="킴스치과 입구">
         <h3>입구</h3>
         <p>사우디39빌딩 4층, 문을 열면 바로 진료 공간이 이어집니다.</p>
       </figure>
-      <figure class="sp">
+      <figure class="sp" data-lb="img/lobby.jpg" data-cap="대기 라운지" tabindex="0" role="button" aria-label="대기 라운지 사진 크게 보기">
         <img src="img/lobby.jpg" alt="킴스치과 대기 라운지" style="object-position:14% center">
         <h3>대기 라운지</h3>
         <p>우드 소재와 낮은 조도로 대기 시간도 편안하게 머무르는 자리입니다.</p>
       </figure>
-      <figure class="sp">
+      <figure class="sp" data-lb="img/corridor.jpg" data-cap="진료 동선" tabindex="0" role="button" aria-label="진료 동선 사진 크게 보기">
         <img src="img/corridor.jpg" alt="킴스치과 진료 동선" style="object-position:center 42%">
         <h3>진료 동선</h3>
         <p>접수와 진료, 상담 공간이 서로 겹치지 않도록 길을 나누었습니다.</p>
       </figure>
-      <figure class="sp">
+      <figure class="sp" data-lb="img/operatory.jpg" data-cap="진료실" tabindex="0" role="button" aria-label="진료실 사진 크게 보기">
         <img src="img/operatory.jpg" alt="킴스치과 진료실">
         <h3>진료실</h3>
         <p>수면 임플란트와 레이저 치료가 가능한 장비를 갖춘 진료실입니다.</p>
       </figure>
-      <figure class="sp">
+      <figure class="sp" data-lb="img/room.jpg" data-cap="상담실" tabindex="0" role="button" aria-label="상담실 사진 크게 보기">
         <img src="img/room.jpg" alt="킴스치과 상담실" style="object-position:55% center">
         <h3>상담실</h3>
         <p>치료 계획과 비용을 앉아서 충분히 설명드리는 공간입니다.</p>
       </figure>
-      <figure class="sp">
+      <figure class="sp" data-lb="img/reception.jpg" data-cap="접수 데스크" tabindex="0" role="button" aria-label="접수 데스크 사진 크게 보기">
         <img src="img/reception.jpg" alt="킴스치과 접수 데스크" style="object-position:62% center">
         <h3>접수 데스크</h3>
         <p>예약 확인과 접수, 수납을 한자리에서 안내드립니다.</p>
@@ -231,12 +231,40 @@
       <p class="ft-copy">© KIM'S DENTAL CLINIC. All rights reserved.</p>
     </div>
     <div class="ft-map">
-      <img src="img/map.jpg" alt="킴스치과 약도">
-      <a class="maplink" href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%82%B4%EC%8A%A4%EC%B9%98%EA%B3%BC" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+      <div class="map-embed">
+        <!-- 카카오맵 약도 : place.map.kakao.com/11443635 에서 발급한 소스 -->
+        <div class="rm-fit">
+          <div id="daumRoughmapContainer1796803022020" class="root_daum_roughmap root_daum_roughmap_landing"></div>
+        </div>
+      </div>
+      <a class="maplink" href="https://place.map.kakao.com/11443635" target="_blank" rel="noopener">카카오맵에서 보기</a>
     </div>
   </div>
 </footer>
 
+<!-- 사진 크게 보기 (라이트박스) -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+  <button type="button" class="lb-x" id="lbX" aria-label="닫기">✕</button>
+  <button type="button" class="lb-prev" id="lbPrev" aria-label="이전 사진">&#8592;</button>
+  <button type="button" class="lb-next" id="lbNext" aria-label="다음 사진">&#8594;</button>
+  <figure class="lb-fig">
+    <img class="lb-img" id="lbImg" alt="">
+    <figcaption class="lb-cap" id="lbCap"></figcaption>
+  </figure>
+  <p class="lb-count" id="lbCount"></p>
+</div>
+
 <script src="assets/js/main.js"></script>
+
+<!-- 카카오맵 약도 설치·실행 스크립트 -->
+<script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+<script charset="UTF-8">
+new daum.roughmap.Lander({
+  "timestamp" : "1796803022020",
+  "key" : "6ev569pbrxj",
+  "mapWidth" : "640",
+  "mapHeight" : "360"
+}).render();
+</script>
 </body>
 </html>
