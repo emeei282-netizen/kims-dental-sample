@@ -675,7 +675,7 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
 /* =========================================================
    지도 : 카카오맵 약도
    ========================================================= */
-.map-embed{position:absolute;inset:0;overflow:hidden;background:#EDEEEC}
+.map-embed{position:absolute;inset:0;overflow:hidden;background:#F3F1EC url("https://t1.kakaocdn.net/mapjsapi/images/2x/bg_tile.png") repeat}
 .map-embed .rm-fit{position:absolute;left:0;top:0;width:640px;height:360px;transform-origin:0 0}
 .map-embed .root_daum_roughmap{width:640px;height:360px}
 .loc-map .map-embed{position:relative;inset:auto;width:100%;height:436px}
