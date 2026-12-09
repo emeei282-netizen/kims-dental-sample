@@ -255,8 +255,8 @@
     track.appendChild(cl);
   });
 
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SPEED = reduce ? 0 : (window.innerWidth <= 768 ? 0.8 : 1.3); /* px / frame(60fps 기준) */
+  /* 기기 설정(동작 줄이기)과 관계없이 항상 흐르도록 고정 속도를 씁니다. */
+  var SPEED = window.innerWidth <= 768 ? 0.8 : 1.3; /* px / frame(60fps 기준) */
   var pos = 0;
   var target = null;
   var paused = false;
