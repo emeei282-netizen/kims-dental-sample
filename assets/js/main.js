@@ -231,17 +231,24 @@
   });
 })();
 
-/* ---------- 카카오맵 리뷰 슬라이드 ---------- */
+/* ---------- 카카오맵 리뷰 슬라이드 : 자동 재생 · 무한 루프 ---------- */
 (function () {
+  var viewport = document.querySelector('.rv-viewport');
   var track = document.getElementById('rvTrack');
-  if (!track) return;
+  if (!viewport || !track) return;
 
   var cards = Array.prototype.slice.call(track.children);
+  if (!cards.length) return;
+
   var prev = document.getElementById('rvPrev');
   var next = document.getElementById('rvNext');
   var cur = document.getElementById('rvCur');
   var bars = document.getElementById('rvBars');
   var barEls = [];
+  var idx = 0;
+  var timer = null;
+  var paused = false;
+  var AUTO_MS = 4000;
 
   function pad(n) { return ('0' + n).slice(-2); }
 
@@ -252,47 +259,76 @@
   function step() {
     return cards[0].getBoundingClientRect().width + gap();
   }
-  function current() {
-    var s = step();
-    if (!s) return 0;
-    return Math.round(track.scrollLeft / s);
+  function maxShift() {
+    return Math.max(0, track.scrollWidth - viewport.clientWidth);
   }
 
-  function sync() {
-    var k = Math.max(0, Math.min(current(), cards.length - 1));
-    if (cur) cur.textContent = pad(k + 1);
-    barEls.forEach(function (b, j) { b.classList.toggle('on', j === k); });
-    var max = track.scrollWidth - track.clientWidth;
-    if (prev) prev.classList.toggle('is-off', track.scrollLeft <= 2);
-    if (next) next.classList.toggle('is-off', track.scrollLeft >= max - 2);
+  function render() {
+    var shift = Math.min(idx * step(), maxShift());
+    track.style.transform = 'translate3d(' + (-shift) + 'px,0,0)';
+    if (cur) cur.textContent = pad(idx + 1);
+    barEls.forEach(function (b, j) {
+      var on = j === idx;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-current', on ? 'true' : 'false');
+    });
   }
+
+  function go(n) {
+    if (!cards.length) return;
+    idx = (n + cards.length) % cards.length;
+    render();
+  }
+
+  function stopAuto() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+  function startAuto() {
+    stopAuto();
+    if (paused || document.hidden) return;
+    timer = setInterval(function () { go(idx + 1); }, AUTO_MS);
+  }
+  function pauseAuto() { paused = true; stopAuto(); }
+  function resumeAuto() { paused = false; startAuto(); }
+  function nudge() { stopAuto(); window.setTimeout(startAuto, AUTO_MS); }
 
   if (bars) {
     cards.forEach(function (c, i) {
       var b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-label', (i + 1) + '번째 리뷰');
-      b.addEventListener('click', function () {
-        track.scrollTo({ left: step() * i, behavior: 'smooth' });
-      });
+      b.setAttribute('aria-current', 'false');
+      b.addEventListener('click', function () { go(i); nudge(); });
       bars.appendChild(b);
       barEls.push(b);
     });
   }
 
-  if (prev) prev.addEventListener('click', function () {
-    track.scrollBy({ left: -step(), behavior: 'smooth' });
-  });
-  if (next) next.addEventListener('click', function () {
-    track.scrollBy({ left: step(), behavior: 'smooth' });
+  if (prev) prev.addEventListener('click', function () { go(idx - 1); nudge(); });
+  if (next) next.addEventListener('click', function () { go(idx + 1); nudge(); });
+
+  /* 마우스 호버 · 키보드 포커스 · 터치 중에는 멈추고, 벗어나면 다시 이어집니다. */
+  ['mouseenter', 'focusin'].forEach(function (ev) { viewport.addEventListener(ev, pauseAuto); });
+  ['mouseleave', 'focusout'].forEach(function (ev) { viewport.addEventListener(ev, resumeAuto); });
+  viewport.addEventListener('touchstart', pauseAuto, { passive: true });
+  viewport.addEventListener('touchend', function () { window.setTimeout(resumeAuto, 2500); }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopAuto(); else if (!paused) startAuto();
   });
 
-  track.addEventListener('scroll', function () {
-    window.requestAnimationFrame(sync);
-  }, { passive: true });
-  window.addEventListener('resize', sync);
-  window.addEventListener('load', sync);
-  sync();
+  track.addEventListener('transitionend', function () {
+    if (!paused) startAuto();
+  });
+
+  var rt = null;
+  window.addEventListener('resize', function () {
+    window.clearTimeout(rt);
+    rt = window.setTimeout(render, 120);
+  });
+  window.addEventListener('load', render);
+
+  go(0);
+  startAuto();
 })();
 
 /* ---------- 카카오맵 약도 : 패널 크기에 맞춰 확대/축소 ---------- */
@@ -308,8 +344,11 @@
     if (!w || !h) return;
     var baseW = 640;
     var baseH = 360;
-    var s = Math.min(w / baseW, h / baseH);
-    node.style.transform = 'translate(' + ((w - baseW * s) / 2) + 'px,' + ((h - baseH * s) / 2) + 'px) scale(' + s + ')';
+    /* cover 방식 : 가로를 기준으로 꽉 채워 좌우 여백이 생기지 않게 하고, 남는 세로는 가운데 크롭 */
+    var s = Math.max(w / baseW, h / baseH);
+    var x = (w - baseW * s) / 2;
+    var y = (h - baseH * s) / 2;
+    node.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
   }
 
   function fitAll() { boxes.forEach(fit); }
