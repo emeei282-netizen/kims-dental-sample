@@ -304,7 +304,7 @@ button{font-family:inherit}
 .loc-list .k{flex:0 0 68px;color:#7C8388;letter-spacing:-.01em}
 .loc-list .v{color:var(--ink)}
 .loc-actions{display:flex;gap:10px;margin-top:26px}
-.loc-actions .btn{height:50px;padding:0 26px;font-size:15px}
+.loc-actions .btn{height:50px;padding:0 26px;font-size:16px}
 .btn-ink{background:var(--ink);color:#fff}
 .btn-ink:hover{background:#000}
 .btn-line{border-color:#C7CCD0;color:var(--ink)}
@@ -320,7 +320,7 @@ button{font-family:inherit}
 .cta .wrap{display:flex;align-items:center;justify-content:space-between}
 .cta h2{font-size:21px;font-weight:700;letter-spacing:-.04em}
 .cta p{margin-top:8px;font-size:15px;color:rgba(255,255,255,.68);letter-spacing:-.01em}
-.cta .btn{height:50px;padding:0 28px;font-size:15px}
+.cta .btn{height:50px;padding:0 28px;font-size:16px}
 
 /* 앵커 이동 시 상단 GNB(고정/sticky) 가림 방지 */
 section[id],article[id]{scroll-margin-top:96px}
@@ -415,10 +415,10 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
 
   /* 히어로 */
   .hero{height:calc(100vh - var(--tb-h));height:calc(100svh - var(--tb-h));min-height:520px}
-  .ft-label{font-size:12px}
+  .ft-label{font-size:13px}
   .ft-hours>div{column-gap:16px}
   .copy{left:16px;right:16px;width:auto;bottom:118px}
-  .eyebrow{font-size:14px}
+  .eyebrow{font-size:15px}
   .copy h1,.copy h2.h1{margin:16px 0 18px;font-size:clamp(30px,5.4vw,42px);line-height:1.3}
   .copy .desc{max-width:520px;font-size:16px;line-height:1.78}
   .hero-btns{margin-top:30px}
@@ -428,17 +428,17 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   .sec{padding:60px 0}
   .sec-head{margin-bottom:42px}
   .sec-head h2,.tour-head h2{font-size:27px}
-  .sec-head p{margin-top:14px;font-size:15px}
+  .sec-head p{margin-top:14px;font-size:16px}
   .cards{gap:18px}
   .card h3{margin-top:20px;font-size:21px}
-  .card p{font-size:14px}
+  .card p{font-size:15px}
 
   /* 숏폼 */
   .shorts-grid{grid-template-columns:1fr;border-top:1px solid var(--line)}
   .shorts-media{padding:44px 0 34px}
   .shorts-body{padding:44px 24px 52px}
   .shorts-body h2{font-size:26px}
-  .shorts-body .lead{max-width:none;font-size:14.5px}
+  .shorts-body .lead{max-width:none;font-size:15.5px}
   .rules{max-width:none}
 
   /* 둘러보기 */
@@ -455,7 +455,7 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   .sub-txt{max-width:none}
   .sub-photo{flex:none;width:100%;height:190px}
   .subhero h1{font-size:30px}
-  .subhero .lead{font-size:14.5px}
+  .subhero .lead{font-size:15.5px}
 
   /* 병원소개 */
   .ab-photo img{height:340px}
@@ -486,9 +486,9 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   /* 공지 팝업 */
   .popup{top:148px;width:min(400px,calc(100vw - 32px))}
   .popup-bar{height:52px}
-  .popup-x{width:52px;height:52px;font-size:15px}
+  .popup-x{width:52px;height:52px;font-size:16px}
   .popup-body{padding:22px 20px 24px}
-  .popup-body .msg{font-size:15.5px}
+  .popup-body .msg{font-size:16.5px}
   .popup-foot{height:auto;min-height:62px;padding:0 10px 0 18px}
   .popup-today{min-height:44px;padding:12px 0}
   .popup-close{min-height:44px;padding:12px 14px}
@@ -510,21 +510,21 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   /* 히어로 */
   .hero{min-height:480px}
   .copy{bottom:104px}
-  .eyebrow{font-size:12.5px}
+  .eyebrow{font-size:13.5px}
   .copy h1,.copy h2.h1{margin:12px 0 14px;font-size:clamp(26px,7.6vw,32px);line-height:1.34;letter-spacing:-.04em}
   .copy .desc{max-width:340px;font-size:14.8px;line-height:1.72}
   .hero-btns{margin-top:22px;gap:8px}
-  .btn{height:46px;padding:0 20px;font-size:14px}
+  .btn{height:46px;padding:0 20px;font-size:15px}
   .slide-ctrl{bottom:26px;gap:14px}
-  .slide-ctrl .num{font-size:12.5px}
+  .slide-ctrl .num{font-size:13.5px}
   .ctrl-line{width:34px}
   .arrows{gap:16px}
-  .arrows button{font-size:17px}
+  .arrows button{font-size:18px}
 
   /* 진료 카드 */
   .cards{grid-template-columns:1fr;row-gap:32px}
   .card h3{margin-top:16px;font-size:20px}
-  .card p{font-size:13.8px}
+  .card p{font-size:14.8px}
 
   /* 숏폼 */
   .shorts-media{padding:38px 0 30px}
@@ -541,13 +541,13 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   .tour{padding:44px 0 52px}
   .tour-row img{height:140px}
   .tour-row figure:last-child img{height:180px}
-  .tour-row figcaption{margin-top:8px;font-size:12px}
+  .tour-row figcaption{margin-top:8px;font-size:13px}
 
   /* 서브 타이틀 */
   .subhero .sub-inner{gap:22px;padding:28px 18px 30px}
   .subhero h1{font-size:25px}
   .subhero .rule{margin:16px 0 14px}
-  .subhero .lead{font-size:13.8px}
+  .subhero .lead{font-size:14.8px}
   .sub-photo{height:160px}
 
   /* 병원소개 */
@@ -555,14 +555,14 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   .ab-photo img{height:280px}
   .ab-copy h2{font-size:22px;line-height:1.5}
   .ab-body{margin-top:18px;font-size:15px;line-height:1.85}
-  .ab-sign{margin-top:20px;font-size:13px}
+  .ab-sign{margin-top:20px;font-size:14px}
   .ab-phil{padding:48px 0 52px}
   .ab-phil .sec-head{margin-bottom:28px}
   .ab-phil .sec-head h2{font-size:22px}
   .phil-cols{grid-template-columns:1fr;gap:22px;margin-top:0}
   .pc{padding-top:18px}
   .pc h3{font-size:18px}
-  .pc p{margin-top:9px;font-size:13.8px}
+  .pc p{margin-top:9px;font-size:14.8px}
   #principle{padding:48px 0 52px}
   .rules4{grid-template-columns:1fr;row-gap:0;margin-top:26px}
   .r4{padding:20px 0 22px;border-top:1px solid var(--line)}
@@ -577,9 +577,9 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
 
   /* 진료안내 */
   .hours-grid h2,.tx-head h2{font-size:22px}
-  .hours-grid .note{font-size:14px}
+  .hours-grid .note{font-size:15px}
   .hours-table{margin-top:22px}
-  .hours-table th,.hours-table td{padding:14px 0;font-size:14.5px}
+  .hours-table th,.hours-table td{padding:14px 0;font-size:15.5px}
   .hours-table th{width:52%}
   .rb-tel{font-size:30px}
   .treat-sec{padding:48px 0 52px}
@@ -593,7 +593,7 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
 
   /* 예약 바 */
   .cta h2{font-size:18px}
-  .cta p{font-size:13px}
+  .cta p{font-size:14px}
 
   /* 푸터 */
   .ft-left{padding:34px 18px 38px}
@@ -601,11 +601,11 @@ body.mnav-open .mnav-dim{opacity:1;visibility:visible}
   .ft-hours{grid-template-columns:1fr;gap:11px;max-width:none}
   .ft-hours>div{column-gap:14px}
   .ft-map{height:auto}
-  .maplink{left:14px;bottom:14px;height:38px;padding:0 14px;font-size:12.5px}
+  .maplink{left:14px;bottom:14px;height:38px;padding:0 14px;font-size:13.5px}
 
   /* 팝업 */
   .popup{top:140px}
-  .popup-body .ps{font-size:12px}
+  .popup-body .ps{font-size:13px}
 }
 
 /* ---------- 420px 이하 : 미세 조정 ---------- */
@@ -721,15 +721,15 @@ body.lb-open{overflow:hidden}
   .rv-foot{flex-direction:column;align-items:flex-start;gap:16px}
   .lb-prev{left:6px}
   .lb-next{right:6px}
-  .lb-prev,.lb-next{width:46px;height:46px;font-size:20px}
-  .lb-x{right:8px;top:10px;font-size:20px}
+  .lb-prev,.lb-next{width:46px;height:46px;font-size:21px}
+  .lb-x{right:8px;top:10px;font-size:21px}
   .lb-img{max-width:94vw;max-height:72vh}
   .loc-map .map-embed{height:auto}
 }
 @media (max-width:768px){
   .rv-card{flex:0 0 100%;margin-right:16px;padding:26px 22px 22px;min-height:0}
   .rv-quote{font-size:14.8px;line-height:1.8}
-  .rv-title{font-size:15.5px}
+  .rv-title{font-size:16.5px}
   .rv-bars{gap:4px}
   .tx-list{font-size:14px;margin-top:14px}
   .loc-map .map-embed{height:auto}
@@ -806,7 +806,7 @@ table.spec{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
 table.spec caption{text-align:left;font-size:13.5px;color:#8B9197;padding-bottom:10px;letter-spacing:-.01em}
 table.spec th,table.spec td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;
   line-height:1.7;letter-spacing:-.01em}
-table.spec thead th{font-weight:600;color:#16191C;border-bottom:1px solid #16191C;font-size:13.5px}
+table.spec thead th{font-weight:600;color:#16191C;border-bottom:1px solid #16191C;font-size:14.5px}
 table.spec td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
 table.spec td{color:var(--sub)}
 
@@ -830,7 +830,7 @@ table.spec td{color:var(--sub)}
 @media (max-width:960px){
   .tsec{padding:56px 0}
   .tsec-head h2{font-size:25px}
-  .tsec-head .lead,.tsec-head .sub{font-size:14.5px}
+  .tsec-head .lead,.tsec-head .sub{font-size:15.5px}
   .tx-detail figure img{height:320px}
   .tx-quote{padding:18px 18px}
   .steps{grid-template-columns:1fr 1fr;row-gap:26px}
@@ -839,7 +839,7 @@ table.spec td{color:var(--sub)}
   .photo-pair{gap:14px}
   .photo-pair img{height:200px}
   .treat-nav .wrap{gap:24px;padding:0 18px}
-  .treat-nav a{font-size:14px}
+  .treat-nav a{font-size:15px}
 }
 @media (max-width:768px){
   .tsec{padding:46px 0}
@@ -849,7 +849,7 @@ table.spec td{color:var(--sub)}
   .tx-detail figure img{height:240px}
   .tx-detail-txt>p{font-size:15px;line-height:1.85}
   .numlist li{font-size:15px;padding-left:38px}
-  .dotlist li{font-size:13.8px}
+  .dotlist li{font-size:14.8px}
   .steps{grid-template-columns:1fr;row-gap:0}
   .step{border-top:1px solid var(--line);padding:14px 0}
   .step:first-child{border-top:2px solid #16191C}
